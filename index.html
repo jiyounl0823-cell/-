@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Image Resizer by Jiyoun</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-container">
+            <img src="logo_image.png" alt="App Logo" class="app-logo">
+        </div>
+        <div class="app-title">
+            Smart Image Resizer by Jiyoun
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="settings-panel card">
+            <h2>Settings</h2>
+            
+            <div class="setting-group">
+                <label>Canvas Ratio</label>
+                <div class="ratio-options">
+                    <label class="radio-label"><input type="radio" name="ratio" value="1:1" checked> 1:1</label>
+                    <label class="radio-label"><input type="radio" name="ratio" value="5:4"> 5:4</label>
+                    <label class="radio-label"><input type="radio" name="ratio" value="16:9"> 16:9</label>
+                    <label class="radio-label"><input type="radio" name="ratio" value="custom"> Custom</label>
+                </div>
+                <div id="custom-ratio-inputs" class="custom-inputs hidden">
+                    <input type="number" id="custom-width" placeholder="Width" min="1" value="1000">
+                    <span>:</span>
+                    <input type="number" id="custom-height" placeholder="Height" min="1" value="1000">
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Fit Mode</label>
+                <div class="mode-options">
+                    <label class="radio-label"><input type="radio" name="mode" value="padding" checked> Padding</label>
+                    <label class="radio-label"><input type="radio" name="mode" value="crop"> Crop</label>
+                </div>
+                <div id="padding-color-picker" class="color-picker-container">
+                    <label for="pad-color">Padding Color:</label>
+                    <input type="color" id="pad-color" value="#ffffff">
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Watermark Logo</label>
+                <select id="logo-select" class="styled-select">
+                    <option value="none">No Logo</option>
+                    <option value="black">Black Logo (인베조 로고_01)</option>
+                    <option value="white">White Logo (인베조 로고_02)</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="upload-section card">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                    <p>Drag & Drop image files here</p>
+                    <p class="sub-text">or</p>
+                    <button id="browse-btn" class="primary-btn">Browse Files</button>
+                    <input type="file" id="file-input" multiple accept="image/*" class="hidden">
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="results-header">
+                <h2>Processed Images</h2>
+                <button id="batch-download-btn" class="secondary-btn" disabled>Download All (ZIP)</button>
+            </div>
+            <div id="image-list" class="image-list">
+                <!-- Image items will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Hidden canvas for processing -->
+    <canvas id="processing-canvas" class="hidden"></canvas>
+    <img id="logo-black" src="인베조 로고_01.png" class="hidden">
+    <img id="logo-white" src="인베조 로고_02.png" class="hidden">
+
+    <script src="app.js"></script>
+</body>
+</html>
